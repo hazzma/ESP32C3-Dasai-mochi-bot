@@ -1,0 +1,13 @@
+{
+  "name": "MochiEyes",
+  "version": "1.0.0",
+  "description": "Animated expressive eyes for 0.96\" OLED SSD1306. Blink, idle pupil, expressions (happy/angry/dizzy/love/sleepy/etc), gyro-driven pupil.",
+  "keywords": "oled, ssd1306, robot, eyes, animation, expression, mochi",
+  "category": "Display",
+  "url": "",
+  "architectures": ["esp32", "avr"],
+  "dependencies": [
+    { "name": "Adafruit SSD1306",  "version": ">=2.5.0" },
+    { "name": "Adafruit GFX Library", "version": ">=1.11.0" }
+  ]
+}

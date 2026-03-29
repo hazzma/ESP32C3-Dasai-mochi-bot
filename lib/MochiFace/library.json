@@ -1,0 +1,22 @@
+{
+  "name": "MochiFace",
+  "version": "1.0.0",
+  "description": "Interactive and expressive eye library for Mochi Bot",
+  "keywords": "oled, esp32-c3, robot, eyes, facial expressions",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FluxGarage/RoboEyes"
+  },
+  "authors": [
+    {
+      "name": "Antigravity",
+      "maintainer": true
+    }
+  ],
+  "dependencies": {
+    "adafruit/Adafruit SSD1306": "^2.5.9",
+    "adafruit/Adafruit GFX Library": "^1.11.9"
+  },
+  "frameworks": "arduino",
+  "platforms": "espressif32"
+}

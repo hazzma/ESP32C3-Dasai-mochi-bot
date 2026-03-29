@@ -1,50 +1,88 @@
-# Mochi Bot ESP32-C3 Mini v1
+# ESP32C3 Dasai Mochi Bot 🤖✨
 
-A compact, expressive, and interactive robot based on the ESP32-C3 Super Mini. Mochi Bot features an OLED display with rich, non-blocking animations, dynamic eye-tracking using an MPU6050 IMU, and capacitive touch interaction.
+A premium, compact, and highly expressive desktop companion robot built on the **ESP32-C3 Super Mini** architecture. This project brings the "Dasai Mochi" aesthetic to life with fluid OLED animations, dynamic eye-tracking, and intelligent capacitive touch interactions.
 
-![Mochi Bot Logo](https://via.placeholder.com/800x200?text=Mochi+Bot+ESP32-C3+v1)
+---
+
+## 🎨 Overview
+
+**Mochi Bot** is not just a static display; it's an interactive desktop buddy. Featuring a sophisticated non-blocking animation engine and IMU-based motion awareness, Mochi responds to its environment and your touch in real-time, creating a sense of life and personality.
+
+![Mochi Bot Hero](https://via.placeholder.com/1280x400?text=ESP32C3+Dasai+Mochi+Bot+v1.0)
+
+---
 
 ## ✨ Features
 
-- **Expressive Facial System:** 10+ emotional states (Neutral, Happy, Love, Dizzy, Angry, Surprise, Tired, Curious, Confused, Flirty).
-- **Dynamic Eye Tracking:** Eyes react to physical movement and automatically return to center when the robot is still (Gyro-based delta movement).
-- **Interactive Touch Responses:**
-  - **Single Tap:** Regular interaction.
-  - **Double Tap:** Mochi winks back at you.
-  - **Triple Tap (Patting):** Triggers an excited surprise expression.
-  - **Long Press (Petting):** Mochi blooms with happiness; hold for 3 seconds to trigger **Love Mode** (Heart eyes).
-- **Smooth Animations:** High-performance, non-blocking graphics architecture (approx. 33 FPS) using the Adafruit SSD1306 & GFX libraries.
-- **Power Optimized:** Runs at 20MHz CPU clock speed for extended battery life during idle operation.
-- **Intelligent Battery Tracking:** Real-time percentage display with a charging animation and EMA (Exponential Moving Average) filtering for stable voltage readings.
+- **🎭 Expressive Emotional Engine:** Supports over 10 unique emotional states including Neutral, Happy, Love, Dizzy, Angry, Surprise, Tired, Curious, Confused, and Flirty.
+- **👁️ Dynamic Eye Tracking:** Powered by an MPU6050 IMU, Mochi's eyes follow physical movement and angular velocity, giving it a "lifelike" awareness of its surroundings.
+- **💎 Premium Animations:** High-performance, 33+ FPS non-blocking graphics pipeline using `Adafruit_SSD1306` & `Adafruit_GFX`. Includes randomized blinking, glancing, and smooth state transitions.
+- **👆 Interactive Touch Intelligence:**
+  - **Single Tap:** Quick interaction/blink.
+  - **Double Tap:** Mochi winks back!
+  - **Patting (Triple+ Tap):** Triggers an excited, surprised state.
+  - **Petting (Long Press):** Mochi blooms with happiness; hold for 3+ seconds to activate **Love Mode** (Heart eyes).
+- **🔋 Intelligent Power & Battery:**
+  - Ultra-low power mode at 20MHz during idle.
+  - Real-time battery percentage with EMA filtering for stability.
+  - Smooth charging animations when plugged in.
 
-## 🛠 Hardware Components
+---
 
-- **MCU:** ESP32-C3 Super Mini
-- **Display:** 0.96" OLED SSD1306 (128x64) [SDA: GPIO 9, SCL: GPIO 8]
-- **Sensor (IMU):** MPU6050 [I2C Address: 0x68]
-- **Touch Sensor:** Capacitive Touch Module [GPIO 10]
-- **Power Management:** 
-  - Charging Detection: LTC4054 or similar on [GPIO 1]
-  - Battery Voltage ADC: 220k/220k Voltage Divider on [GPIO 0]
+## 🛠️ Hardware Specifications
 
-## 🚀 Setup & Installation
+| Component | specification | Pins (ESP32-C3) |
+| :--- | :--- | :--- |
+| **MCU** | ESP32-C3 Super Mini | - |
+| **Display** | 0.96" OLED SSD1306 (128x64) | SDA: GPIO 9, SCL: GPIO 8 |
+| **IMU (Sensor)** | MPU6050 (Accelerometer/Gyroscope) | SDA: GPIO 9, SCL: GPIO 8 (I2C) |
+| **Touch Sensor** | Capacitive Touch Module | GPIO 10 |
+| **Battery ADC** | 220k/220k Voltage Divider | GPIO 0 |
+| **Charging Sense** | LTC4054 or similar logic | GPIO 1 |
 
-This project is built using **PlatformIO**.
+---
 
-1. Clone this repository.
-2. Open the project in VSCode with the PlatformIO extension installed.
-3. The required libraries will be automatically downloaded:
+## 🚀 Installation & Setup
+
+This project uses **PlatformIO** for development.
+
+### 1. Prerequisite
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [PlatformIO Extension](https://platformio.org/platformio-ide)
+
+### 2. Getting Started
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/[YOUR_USERNAME]/ESP32C3-Dasai-mochi-bot.git
+   ```
+2. Open the folder in VSCode.
+3. PlatformIO will automatically handle library dependencies:
    - `Adafruit SSD1306`
    - `Adafruit GFX Library`
    - `MPU6050_light`
-4. Connect your ESP32-C3 and click **Upload**.
+   - `Adafruit Unified Sensor`
+4. Connect your ESP32-C3 Super Mini via USB.
+5. Click **Upload** (the arrow icon in the bottom status bar).
 
-## 🔄 Late Updates (v1.0.1)
+---
 
-- **Gyro-Dynamic Eyes:** Replaced absolute tilt orientation with angular velocity tracking for a more "lively" feel.
-- **RoboEyes Integration:** Borrowed logic concepts from the RoboEyes library for smoother transitions.
-- **Autoblink & Glance:** Added randomized blinking and looking around during idle states to mimic lifelike behavior.
-- **Touch Logic Overhaul:** Fine-tuned the touch sensor to differentiate between tapping and petting.
+## 📜 Firmware Details
 
-## 📜 License
-This project is open-source. Feel free to use and modify it for your own mochi robots!
+- **CPU Frequency:** Dynamic (160MHz for logic, 20MHz for idle).
+- **Graphics:** Custom `MochiFace` library with double buffering concepts (via SSD1306 internal buffer).
+- **Communication:** USB-CDC enabled for serial monitoring and debugging on boot.
+
+---
+
+## 🤖 Future Roadmap
+- [ ] BLE integration for remote control.
+- [ ] Sound effects using a small piezo buzzer.
+- [ ] More complex "personality" states based on long-term interaction.
+
+---
+
+## 🖋️ License
+This project is licensed under the MIT License - feel free to build your own Mochi family!
+
+---
+*Created with ❤️ by [Your Name/GitHub Handle]*
